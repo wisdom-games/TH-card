@@ -289,7 +289,8 @@
 	},
 	"效果_2":{
 	"抽卡":{
-		"value":2
+		"value":2,
+		"rule":"void"
 	},
 	"autonext":"false"
 	},
