@@ -15,3 +15,6 @@ msgstr "fight_zh"
 
 msgid "endturn"
 msgstr "endturn_zh"
+
+msgid "fight_turn_end"
+msgstr "战斗结束"

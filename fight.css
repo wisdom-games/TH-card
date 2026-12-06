@@ -543,6 +543,35 @@
   outline: none;
   box-shadow: 0 0 0 4px var(--focus-color);
 }
+.game-area .fight-result {
+  position: absolute;
+  left: 156px;
+  top: 568px;
+  z-index: 4;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  transform: skewY(-5deg);
+  transform-origin: top left;
+  cursor: pointer;
+}
+
+.game-area .fight-result[hidden] {
+  display: none;
+}
+
+.game-area .fight-result span {
+  display: block;
+}
+
+.game-area .fight-result:focus-visible {
+  outline: 4px solid var(--focus-color);
+}
 
 /* Field cards */
 .game-area #fightsite {

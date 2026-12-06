@@ -18,3 +18,6 @@ msgstr "back to main"
 
 msgid "语言"
 msgstr "language"
+
+msgid "fight_turn_end"
+msgstr "Fight end"

@@ -750,9 +750,10 @@ function renderFightEquip(fight,owner) {
     return result;
   }
 
-  function createBattleState(enemyId) {
+  function createBattleState(enemyId,adventureCard) {
     const enemyRecord = getAdventureCardById(enemyId);
     const enemyCard = enemyRecord ? enemyRecord.card : {};
+	const rewardCard = isObject(adventureCard) ? adventureCard : enemyCard;
     const adventureStats =  getAdventureStats();
 
     const enemyHP = Math.max(0,toInt(enemyCard.HP,0));
@@ -766,12 +767,15 @@ function renderFightEquip(fight,owner) {
     const playerDeck = window.playerDeck && typeof window.playerDeck.getCards === "function" ? window.playerDeck.getCards().slice() : [];
 
     return {
-      turn: 1,
-
-        enemy: {
+      turn:1,
+      rewards:{
+        Gold:toInt(rewardCard.reaction?.win?.Gold,0),
+        XP:toInt(rewardCard.reaction?.win?.XP,0)
+      },
+        enemy:{
         name:enemyRecord ? enemyRecord.name : String(enemyId || "敌人"),
 
-        ID: String(enemyCard.ID || enemyId || ""),
+        ID:String(enemyCard.ID || enemyId || ""),
 
         HP:enemyHP,
         MAXHP:enemyHP,
@@ -2216,20 +2220,27 @@ function finishFight(fight,outcome) {
 
   fight.ended = true;
 
-  const endTurnButton = document.querySelector(
-    ".game-area .end-turn"
-  );
+  const endTurnButton = document.querySelector(".game-area .end-turn");
+  const resultButton = document.querySelector(".game-area .fight-result");
 
   if (endTurnButton) {
     endTurnButton.disabled = true;
     endTurnButton.onclick = null;
+    endTurnButton.hidden = true;
   }
 
-  const resolve = fight.resolve;
-  fight.resolve = null;
-
-  if (typeof resolve === "function") {
-    resolve(outcome);
+  if (resultButton) {
+    resultButton.querySelector(".fight-result-title").textContent = window.i18n.t("fight_turn_end");
+    resultButton.querySelector(".fight-result-gold").textContent = `Gold + ${outcome === "win" ? fight.rewards.Gold : 0}`;
+    resultButton.querySelector(".fight-result-xp").textContent = `XP + ${outcome === "win" ? fight.rewards.XP : 0}`;
+    resultButton.hidden = false;
+    resultButton.onclick = function () {
+      resultButton.onclick = null;
+      resultButton.hidden = true;
+      const resolve = fight.resolve;
+      fight.resolve = null;
+      if (typeof resolve === "function") resolve(outcome);
+    };
   }
 
   return outcome;
@@ -3490,7 +3501,10 @@ function updateEndTurnAsset() {
 }
 
 document.addEventListener("DOMContentLoaded",updateEndTurnAsset);
-document.addEventListener("th-card:i18n-ready",updateEndTurnAsset);
+document.addEventListener("th-card:i18n-ready",function(){updateEndTurnAsset();
+  const title = document.querySelector(".game-area .fight-result-title");
+  if (title) title.textContent = window.i18n.t("fight_turn_end");
+});
 if (document.readyState !== "loading") updateEndTurnAsset();
   /* 对外暴露 */
 window.fightAPI = fightAPI;

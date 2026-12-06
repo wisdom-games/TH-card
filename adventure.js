@@ -1294,7 +1294,7 @@ async function runAction(cardState, action) {
     let result = null;
 
     try {
-      result = await Promise.resolve(fightFn(cardData.ID));
+      result = await Promise.resolve(fightFn(cardData.ID,cardData));
     } catch (error) {
       console.error("战斗执行失败", error);
     } finally {
